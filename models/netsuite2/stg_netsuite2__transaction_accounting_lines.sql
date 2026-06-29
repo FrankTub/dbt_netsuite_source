@@ -35,6 +35,7 @@ final as (
         amountpaid as paid_amount,
         amountunpaid as unpaid_amount
     from fields
+    where not coalesce(_fivetran_deleted, false)
 )
 
 select *

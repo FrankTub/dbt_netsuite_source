@@ -33,6 +33,7 @@ final as (
         {{ fivetran_utils.fill_pass_through_columns('classes_pass_through_columns') }}
 
     from fields
+    where not coalesce(_fivetran_deleted, false)
 )
 
 select * 

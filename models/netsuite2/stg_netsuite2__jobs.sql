@@ -30,6 +30,7 @@ final as (
         defaultshippingaddress as shipping_address_id,
         parent as parent_id
     from fields
+    where not coalesce(_fivetran_deleted, false)
 )
 
 select *

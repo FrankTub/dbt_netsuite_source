@@ -33,6 +33,7 @@ final as (
         project as job_id,
         vendor as vendor_id
     from fields
+    where not coalesce(_fivetran_deleted, false)
 )
 
 select * 
